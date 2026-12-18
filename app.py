@@ -25,7 +25,9 @@ from groq import Groq
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-MODEL_NAME = "llama-3.3-70b-versatile"  # Groq-supported, good quality/speed balance
+# Groq retired llama-3.3-70b-versatile (Aug 2026); gpt-oss-120b is its recommended replacement.
+# Model lists change, so you can override without editing code: export GROQ_MODEL="..."
+MODEL_NAME = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 # Words that suggest the user may be in crisis. If found, we show help
 # resources right away instead of a self-help roadmap.
@@ -142,7 +144,7 @@ def call_groq(api_key, prompt):
             {"role": "user", "content": prompt},
         ],
         temperature=0.7,
-        max_tokens=2500,
+        max_tokens=4000,  # extra room: gpt-oss is a reasoning model
     )
     return response.choices[0].message.content
 
